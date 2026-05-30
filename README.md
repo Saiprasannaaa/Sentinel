@@ -85,7 +85,7 @@ pip install -e .
 python notebooks/quickstart_demo.py
 ```
 
-This runs the full pipeline in **stats-only mode** — all three modules work, with rule-based narratives instead of LLM-generated ones.
+This runs the full pipeline in **stats-only mode**, all three modules work, with rule-based narratives instead of LLM-generated ones.
 
 ### 3. Run with LLM narration
 
@@ -251,11 +251,11 @@ Then pass `provider="anthropic"` or `provider="openai"` to `SentinelPipeline`.
 
 ## Key Design Decisions
 
-**Why grounded narration?** Naive LLM querying produces hallucinated causal explanations. SENTINEL's LLM prompt is constructed exclusively from features the statistical layer confirmed drifted. The LLM cannot reference features not in the signal — preventing hallucination by construction.
+**Why grounded narration?** Naive LLM querying produces hallucinated causal explanations. SENTINEL's LLM prompt is constructed exclusively from features the statistical layer confirmed drifted. The LLM cannot reference features not in the signal, preventing hallucination by construction.
 
 **Why hybrid causal inference?** LLM-only graph inference invents edges with false confidence. Statistical-only methods miss domain semantics (e.g., "logins causes revenue" is obvious from names, hard to detect from correlations alone in short windows). The hybrid uses LLM priors, then validates/prunes with correlation data.
 
-**Why uncertainty-aware propagation?** A chain of causal edges should not produce the same confidence as a single direct edge. SENTINEL propagates confidence multipliers through paths — so a HIGH → LOW → HIGH chain produces a LOW-confidence final effect, not an averaged one.
+**Why uncertainty-aware propagation?** A chain of causal edges should not produce the same confidence as a single direct edge. SENTINEL propagates confidence multipliers through paths, so a HIGH → LOW → HIGH chain produces a LOW-confidence final effect, not an averaged one.
 
 ---
 
