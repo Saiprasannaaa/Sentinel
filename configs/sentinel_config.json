@@ -1,0 +1,17 @@
+{
+  "llm": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-20250514"
+  },
+  "drift": {
+    "significance_level": 0.05,
+    "psi_threshold": 0.2
+  },
+  "causal": {
+    "n_sample_rows_for_llm": 5,
+    "min_correlation_threshold": 0.1
+  },
+  "action": {
+    "max_recommendations": 5
+  }
+}
