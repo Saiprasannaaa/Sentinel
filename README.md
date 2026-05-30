@@ -8,7 +8,7 @@ A unified LLM-powered agent that monitors structured/tabular data in production,
 
 ## The Problem It Solves
 
-Every ML team running models on tabular data faces four problems — always in silence:
+Every ML team running models on tabular data faces four problems, always in silence:
 
 | Problem | What happens in practice |
 |---|---|
