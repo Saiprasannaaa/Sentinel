@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SentinelAI - Data Quality Monitoring with Causal Insights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
+nav{position:sticky;top:0;background:rgba(15,23,42,.85);backdrop-filter:blur(10px);padding:18px 6%;display:flex;justify-content:space-between;align-items:center;z-index:100;border-bottom:1px solid rgba(255,255,255,.05)}
+nav .logo{font-weight:800;font-size:1.3rem}
+nav a{color:#cbd5e1;text-decoration:none;margin-left:24px;transition:color 0.3s}
+nav a:hover{color:#60a5fa}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 6%;background:linear-gradient(135deg,#0f172a,#1e293b,#312e81)}
+.hero-card{max-width:1000px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);padding:60px 40px;border-radius:28px}
+.hero h1{font-size:4rem;font-weight:800;margin-bottom:20px;background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.3rem;color:#cbd5e1;margin-bottom:30px}
+.btn{display:inline-block;padding:14px 32px;border-radius:999px;text-decoration:none;font-weight:700;margin:8px;border:none;cursor:pointer;transition:all 0.3s}
+.primary{background:#4f46e5;color:white}
+.primary:hover{background:#4338ca;transform:translateY(-2px)}
+.secondary{border:2px solid #64748b;color:white;background:transparent}
+.secondary:hover{border-color:#93c5fd;color:#93c5fd}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.stat{background:rgba(255,255,255,.05);padding:25px;border-radius:16px;border:1px solid rgba(79,70,229,.2)}
+.stat h3{font-size:2rem;color:#60a5fa;margin-bottom:5px}
+.stat p{color:#94a3b8;font-size:0.95rem}
+section{padding:80px 6%}
+h2{text-align:center;font-size:2.5rem;margin-bottom:20px;color:#f1f5f9}
+.sub{text-align:center;color:#94a3b8;max-width:800px;margin:0 auto 50px;font-size:1.1rem}
+.dashboard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);border-radius:20px;padding:40px;max-width:1000px;margin:40px auto}
+.dashboard h3{color:#60a5fa;margin-bottom:15px;font-size:1.2rem}
+.dashboard p{color:#cbd5e1;margin-bottom:20px;padding-left:20px;border-left:3px solid #4f46e5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;margin-bottom:40px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);padding:30px;border-radius:18px;transition:all 0.3s}
+.card:hover{border-color:rgba(79,70,229,.5);transform:translateY(-5px);background:rgba(79,70,229,.1)}
+.card h3{margin-bottom:15px;color:#60a5fa;font-size:1.3rem}
+.card p{color:#cbd5e1;line-height:1.7}
+.card.highlight{border:2px solid #4f46e5;background:rgba(79,70,229,.15)}
+.card.highlight h3{color:#a78bfa}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;margin-bottom:40px}
+.price-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);padding:35px;border-radius:20px;transition:all 0.3s}
+.price-card:hover{border-color:rgba(79,70,229,.5);transform:translateY(-5px)}
+.featured{background:linear-gradient(135deg,rgba(79,70,229,.3),rgba(124,58,237,.3));border:2px solid #4f46e5;transform:scale(1.05)}
+.featured:hover{transform:scale(1.08)}
+.price-card h3{color:#60a5fa;margin-bottom:10px;font-size:1.5rem}
+.price{font-size:3rem;font-weight:800;color:#60a5fa;margin:15px 0}
+.price-period{color:#94a3b8;font-size:1rem}
+.price-card ul{list-style:none;margin:25px 0;text-align:left}
+.price-card li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05);color:#cbd5e1;display:flex;align-items:center}
+.price-card li:before{content:"✓";color:#60a5fa;margin-right:10px;font-weight:bold}
+.price-card li.disabled{opacity:0.4}
+.price-card li.disabled:before{content:"✗";color:#64748b}
+.price-btn{width:100%;padding:12px 24px;margin-top:20px;background:#4f46e5;color:white;border:none;border-radius:999px;font-weight:700;cursor:pointer;transition:all 0.3s}
+.price-btn:hover{background:#4338ca;transform:translateY(-2px)}
+.faq-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);padding:25px;border-radius:14px;margin-bottom:15px}
+.faq-item strong{color:#60a5fa;display:block;margin-bottom:10px;font-size:1.05rem}
+.faq-item p{color:#cbd5e1}
+.contact{text-align:center}
+.contact h2{margin-bottom:30px}
+.contact p{font-size:1.1rem;color:#cbd5e1;margin-bottom:15px}
+.contact-email{font-size:1.3rem;font-weight:700;color:#60a5fa;background:rgba(79,70,229,.15);padding:15px 30px;border-radius:999px;display:inline-block;border:1px solid rgba(79,70,229,.3)}
+footer{text-align:center;padding:40px;background:rgba(255,255,255,.03);border-top:1px solid rgba(255,255,255,.05);color:#94a3b8}
+footer a{color:#60a5fa;text-decoration:none;margin:0 10px}
+@media(max-width:768px){
+.hero h1{font-size:2.5rem}
+.stats{grid-template-columns:1fr}
+.featured{transform:scale(1)}
+.featured:hover{transform:translateY(-5px)}
+nav{flex-direction:column;gap:20px}
+nav a{margin-left:0;margin-right:15px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">SentinelAI</div>
+<div>
+<a href="#features">Features</a>
+<a href="#pricing">Pricing</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-card">
+<h1>Detect Drift. Understand Why. Act Now.</h1>
+<p>Your Data Changed. Here's Why.</p>
+<p style="color:#cbd5e1;margin-top:10px;margin-bottom:30px">Detect data distribution shifts with advanced statistics. Understand root causes through causal inference. Get AI-powered recommendations before your models fail.</p>
+<a class="btn primary" href="#pricing">Get Started Free</a>
+<a class="btn secondary" href="#features">Learn More</a>
+
+<div class="stats">
+<div class="stat">
+<h3>100%</h3>
+<p>Drift Detection Accuracy</p>
+</div>
+<div class="stat">
+<h3>6</h3>
+<p>Core Analysis Features</p>
+</div>
+<div class="stat">
+<h3>5min</h3>
+<p>Setup Time</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>What SentinelAI Does</h2>
+<p class="sub">A complete data quality platform combining statistics, causal inference, and LLM-powered explanations.</p>
+<div class="dashboard">
+<h3>Statistical Drift Detection</h3>
+<p>Income feature PSI increased by 0.42 (KS test p-value < 0.001)</p>
+
+<h3>Causal Root-Cause Analysis</h3>
+<p>Employment status shift identified as primary causal factor. Causal edge strength: 0.78 (high confidence).</p>
+
+<h3>AI-Powered Explanation</h3>
+<p>"The increase in income distribution drift is strongly linked to changes in customer employment patterns observed during the last 7 days. This represents a 23% shift in the employment distribution, which cascades to income through an established labor-economics causal pathway."</p>
+
+<h3>Actionable Recommendations</h3>
+<p>1. [HIGH] Retrain income prediction model on recent employment cohort. 2. [MEDIUM] Monitor employment status as leading indicator. 3. [LOW] Flag high-income outliers for manual review.</p>
+</div>
+</section>
+
+<section id="features">
+<h2>Core Features</h2>
+<p class="sub">Everything you need to understand, explain, and act on data quality issues.</p>
+
+<div class="grid">
+<div class="card highlight">
+<h3>Statistical Drift Detection</h3>
+<p>Monitor feature distributions in real-time using KS Test + PSI dual criterion. Automatically detects meaningful shifts while suppressing noise on invariant features.</p>
+</div>
+<div class="card highlight">
+<h3>Causal Graph Inference</h3>
+<p>Identify root causes behind drift through causal relationship modeling. Understand which features cause changes in others, not just what correlates.</p>
+</div>
+<div class="card highlight">
+<h3>LLM-Powered Narration</h3>
+<p>Convert complex statistical signals into clear business explanations. Get insights in plain English backed by statistical and causal evidence.</p>
+</div>
+</div>
+
+<h3 style="text-align:center;font-size:1.8rem;margin-top:50px;margin-bottom:30px;color:#cbd5e1">Additional Features</h3>
+<div class="grid">
+<div class="card">
+<h3>Counterfactual Simulation</h3>
+<p>Run "what-if" scenarios to understand how changes in one feature propagate through your data. Predict causal impact before it happens.</p>
+</div>
+<div class="card">
+<h3>Anti-Hallucination Grounding</h3>
+<p>Every LLM explanation is grounded in statistical validation. No invented insights—only claims backed by measurable evidence.</p>
+</div>
+<div class="card">
+<h3>Actionable Recommendations</h3>
+<p>Receive specific, prioritized recommendations. From model retraining to monitoring strategies to manual review decisions.</p>
+</div>
+</div>
+</section>
+
+<section id="pricing">
+<h2>Simple, Transparent Pricing</h2>
+<p class="sub">Choose the plan that fits your needs.</p>
+
+<div class="pricing">
+<div class="price-card">
+<h3>Free</h3>
+<div class="price">$0<span class="price-period">/month</span></div>
+<p style="color:#cbd5e1;margin-bottom:20px">Perfect for getting started</p>
+<ul>
+<li>Up to 3 datasets</li>
+<li>Statistical drift detection</li>
+<li>Basic features only</li>
+<li class="disabled">Causal inference</li>
+<li class="disabled">LLM narration</li>
+<li class="disabled">API access</li>
+<li>Community support</li>
+</ul>
+<button class="price-btn">Start Free</button>
+</div>
+
+<div class="price-card featured">
+<h3>Professional</h3>
+<div class="price">$99<span class="price-period">/month</span></div>
+<p style="color:#cbd5e1;margin-bottom:20px">Best for teams</p>
+<ul>
+<li>Up to 15 datasets</li>
+<li>Statistical drift detection</li>
+<li>Causal graph inference</li>
+<li>LLM-powered narration</li>
+<li>Counterfactual simulation</li>
+<li>Actionable recommendations</li>
+<li>Email support</li>
+</ul>
+<button class="price-btn">Get Started</button>
+</div>
+
+<div class="price-card">
+<h3>Enterprise</h3>
+<div class="price">$179<span class="price-period">/month</span></div>
+<p style="color:#cbd5e1;margin-bottom:20px">For scale & custom needs</p>
+<ul>
+<li>Unlimited datasets</li>
+<li>All features included</li>
+<li>REST API access</li>
+<li>Advanced analytics & custom dashboards</li>
+<li>Priority 24/7 support</li>
+<li>SLA guarantee</li>
+<li>Custom monitoring</li>
+</ul>
+<button class="price-btn">Contact Sales</button>
+</div>
+</div>
+
+<p style="text-align:center;color:#94a3b8;margin-top:30px">
+Need more datasets or features? <a href="#contact" style="color:#60a5fa;text-decoration:none;font-weight:600">Contact us</a> for custom plans.
+</p>
+</section>
+
+<section id="faq">
+<h2>Frequently Asked Questions</h2>
+<p class="sub">Everything you need to know about SentinelAI.</p>
+
+<div class="faq-item">
+<strong>How is SentinelAI different from other drift detection tools?</strong>
+<p>Most tools tell you <strong>that</strong> drift happened. SentinelAI tells you <strong>why</strong> it happened through causal inference, and what to do about it through AI-powered recommendations.</p>
+</div>
+
+<div class="faq-item">
+<strong>Are LLM explanations reliable and grounded?</strong>
+<p>Yes. All LLM-generated explanations are grounded in statistical and causal evidence. We use an anti-hallucination mechanism that prevents the LLM from inventing drift on features that haven't statistically shifted.</p>
+</div>
+
+<div class="faq-item">
+<strong>Can I integrate SentinelAI with my ML pipeline?</strong>
+<p>Yes. Pro and Enterprise tiers include REST API access. You can integrate with Databricks, Airflow, or any custom ML pipeline. Full integration documentation provided upon purchase.</p>
+</div>
+
+<div class="faq-item">
+<strong>What datasets can I monitor?</strong>
+<p>Any tabular dataset with numerical features. CSV, Parquet, SQL databases, streaming data pipelines—we support it all.</p>
+</div>
+
+<div class="faq-item">
+<strong>Is there a free trial for Professional tier?</strong>
+<p>Yes. Start with our Free tier (3 datasets), and upgrade to Professional anytime. No credit card required.</p>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2>Ready to Understand Your Data?</h2>
+<p>Get started with SentinelAI today. Questions? We're here to help.</p>
+
+<div id="successMessage" style="max-width:500px;margin:40px auto;background:rgba(76,175,80,.15);border:2px solid #4caf50;backdrop-filter:blur(12px);padding:30px;border-radius:18px;display:none;text-align:center">
+<h3 style="color:#4caf50;margin-bottom:10px">Message Sent! ✓</h3>
+<p style="color:#cbd5e1">Thank you for reaching out. We'll get back to you soon.</p>
+</div>
+
+<form id="contactForm" style="max-width:500px;margin:40px auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);padding:30px;border-radius:18px" action="https://formspree.io/f/mojbzadv" method="POST" onsubmit="handleSubmit(event)">
+<div style="margin-bottom:20px">
+<input type="text" name="name" placeholder="Your Name" required style="width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#e2e8f0;font-family:inherit" />
+</div>
+
+<div style="margin-bottom:20px">
+<input type="email" name="email" placeholder="Your Email" required style="width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#e2e8f0;font-family:inherit" />
+</div>
+
+<div style="margin-bottom:20px">
+<textarea name="message" placeholder="Your Message" required style="width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#e2e8f0;font-family:inherit;min-height:120px;resize:vertical"></textarea>
+</div>
+
+<button type="submit" class="price-btn">Send Message</button>
+</form>
+
+<p style="margin-top:30px;color:#94a3b8">
+<a href="#docs" style="color:#60a5fa;text-decoration:none">Documentation</a>
+</p>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  
+  const form = document.getElementById('contactForm');
+  const formData = new FormData(form);
+  
+  fetch(form.action, {
+    method: 'POST',
+    body: formData,
+    headers: {
+      'Accept': 'application/json'
+    }
+  }).then(response => {
+    if (response.ok) {
+      // Hide form
+      form.style.display = 'none';
+      
+      // Show success message
+      document.getElementById('successMessage').style.display = 'block';
+      
+      // Reset form
+      form.reset();
+      
+      // Hide success message after 5 seconds and show form again
+      setTimeout(() => {
+        document.getElementById('successMessage').style.display = 'none';
+        form.style.display = 'block';
+      }, 5000);
+    }
+  }).catch(error => {
+    alert('Error sending message. Please try again.');
+  });
+}
+</script>
+</section>
+
+<footer>
+<p><strong>© 2026 SentinelAI. All rights reserved.</strong></p>
+<p style="margin-top:10px">
+<a href="#privacy">Privacy Policy</a> • 
+<a href="#terms">Terms of Service</a>
+</p>
+</footer>
+
+</body>
+</html>
