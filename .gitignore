@@ -55,3 +55,4 @@ eval_results.json
 .pytest_cache/
 .coverage
 htmlcov/
+data/bench_test/
