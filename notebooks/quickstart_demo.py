@@ -9,6 +9,6 @@ from sentinel.bench.generator import SentinelBenchGenerator
 from sentinel.pipeline import SentinelPipeline
 gen = SentinelBenchGenerator(output_dir="data/bench")
 pre, post, gt = gen.generate("scenario_d", drift_type="mean_shift", drift_magnitude=2.5)
-pipeline = SentinelPipeline(provider="anthropic", stats_only=False)
+pipeline = SentinelPipeline(provider="anthropic", stats_only=not api_key)
 report = pipeline.run(reference_data=pre, current_data=post, schema_context={"partner_logins": "Partner logins per month", "deals_created": "New deals in pipeline", "deals_closed": "Deals closed", "quarterly_revenue": "Revenue in USD"}, simulate_features=[{"feature": "partner_logins", "delta": -20, "type": "percentage"}])
 print(report.summary())
