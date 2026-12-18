@@ -250,7 +250,7 @@ Rules:
         self._dfs(source, target, [source], paths)
         return paths
 
-        def _dfs(self, current, target, path, all_paths):
+    def _dfs(self, current, target, path, all_paths):
         # A path must contain at least one edge, so find_paths(x, x)
         # only returns real cycles, never the trivial one-node path [x].
         if current == target and len(path) > 1:
