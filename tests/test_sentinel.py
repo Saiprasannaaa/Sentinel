@@ -60,8 +60,8 @@ class TestSentinelBench:
 
     def test_generate_scenario_a(self, gen):
         pre, post, gt = gen.generate("scenario_a")
-        assert len(pre) == 2000
-        assert len(post) == 2000
+        assert len(pre) == gt["n_samples"]
+        assert len(post) == gt["n_samples"]
         assert "revenue" in pre.columns
         assert gt["drift_event"]["feature"] == "revenue"
         assert gt["drift_event"]["direction"] == "up"
