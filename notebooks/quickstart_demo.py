@@ -4,7 +4,7 @@ load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".env
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 api_key = os.getenv("ANTHROPIC_API_KEY")
-print(f"API key: {api_key[:15]}..." if api_key else "No key found")
+print("API key found: running with LLM narration." if api_key else "No API key found: running in stats-only mode.")
 from sentinel.bench.generator import SentinelBenchGenerator
 from sentinel.pipeline import SentinelPipeline
 gen = SentinelBenchGenerator(output_dir="data/bench")
