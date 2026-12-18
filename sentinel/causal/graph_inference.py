@@ -250,13 +250,15 @@ Rules:
         self._dfs(source, target, [source], paths)
         return paths
 
-    def _dfs(self, current, target, path, all_paths):
-        if current == target:
+        def _dfs(self, current, target, path, all_paths):
+        # A path must contain at least one edge, so find_paths(x, x)
+        # only returns real cycles, never the trivial one-node path [x].
+        if current == target and len(path) > 1:
             all_paths.append(path[:])
             return
         for neighbor in self.adjacency.get(current, []):
             node = neighbor["node"]
-            if node not in path:  # avoid cycles
+            if node == target or node not in path:  # visit each node once; allow returning to target # avoid cycles
                 path.append(node)
                 self._dfs(node, target, path, all_paths)
                 path.pop()
